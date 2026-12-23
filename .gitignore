@@ -1,0 +1,39 @@
+# Local planning notes
+docs/plan.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# uv / virtualenv
+.venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Model weights and training checkpoints (published on Hugging Face instead)
+/checkpoints/
+/models/
+*.safetensors
+*.pt
+*.bin
+
+# Logs
+*.log
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
