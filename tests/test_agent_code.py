@@ -67,6 +67,19 @@ def test_copied_code_matches_the_snapshot(name):
         assert copied[definition] == original[definition], definition
 
 
+def test_router_prompt_matches_the_snapshot():
+    source = ast.parse((SNAPSHOT / "router.py.txt").read_text(encoding="utf-8"))
+    prompt = next(
+        node.value
+        for node in source.body
+        if isinstance(node, ast.Assign) and node.targets[0].id == "ROUTER_PROMPT"
+    )
+    assert ast.literal_eval(prompt.args[0]) == [
+        ("system", agent_code.ROUTER_SYSTEM_PROMPT),
+        ("human", "{question}"),
+    ]
+
+
 @pytest.mark.skipif(not (AGENT / ".git").exists(), reason="The agent isn't checked out here")
 @pytest.mark.parametrize("name", FILES)
 def test_recorded_hash_is_in_the_pinned_commit(name):
