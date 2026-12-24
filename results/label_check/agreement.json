@@ -1,0 +1,8 @@
+{
+  "labeller": "claude-opus-5.6, a second AI assistant, not a person",
+  "questions": 30,
+  "agreed": 30,
+  "kappa": 1.0,
+  "disagreements": [],
+  "test_set_sha256": "eebbfc8b337fa5b158c6155550d7c39613cbf2c7d386ec458ab297e517efa64c"
+}
