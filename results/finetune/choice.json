@@ -1,0 +1,24 @@
+{
+  "settings": {
+    "learning_rate": 0.0003,
+    "rank": 32,
+    "epochs": 8,
+    "batch_size": 16,
+    "dropout": 0.05,
+    "weight_decay": 0.01,
+    "warmup": 0.1
+  },
+  "cutoff": 0.5,
+  "router_d": "lr0.0003-rank32-epochs8-seed3",
+  "correct_per_seed": {
+    "1": 75,
+    "2": 83,
+    "3": 76
+  },
+  "correct_per_seed_at_0.5": {
+    "1": 75,
+    "2": 83,
+    "3": 76
+  },
+  "questions": 90
+}

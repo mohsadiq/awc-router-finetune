@@ -3,7 +3,7 @@
 import time
 from collections import Counter
 from math import comb, sqrt
-from statistics import median
+from statistics import mean, median
 
 from awc_router_finetune.agent_code import RouteSignals, apply_policy_rules, decide_route
 from awc_router_finetune.baseline import (
@@ -139,6 +139,24 @@ def per_route_table(results: dict[str, list[dict]]) -> list[str]:
         accuracy = route_accuracy(rows)
         body.append([NAMES[key], *(score(*accuracy[route]) for route in ROUTES)])
     return table(["Router", *(f"`{route}`" for route in ROUTES)], body)
+
+
+def seeds_section(choice: dict) -> list[str]:
+    correct = list(choice["correct_per_seed"].values())
+    settings = ", ".join(f"{name} {value}" for name, value in choice["settings"].items())
+    return [
+        "## Router D's three training runs",
+        "",
+        "The same settings with different random seeds. The middle run stands for router D "
+        "everywhere else in this report.",
+        "",
+        *table(
+            [*(f"Seed {seed}" for seed in choice["correct_per_seed"]), "Average", "Range"],
+            [[*correct, f"{mean(correct):.1f}", f"{min(correct)} to {max(correct)}"]],
+        ),
+        f"Settings: {settings}. Cut-off score: {choice['cutoff']}.",
+        "",
+    ]
 
 
 def router_section(name: str, rows: list[dict]) -> list[str]:
