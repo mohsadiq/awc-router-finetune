@@ -1,4 +1,4 @@
-"""The handwritten test set must be well formed and follow docs/labelling-guide.md."""
+"""The test set must be well formed and follow docs/labelling-guide.md."""
 
 import json
 from collections import Counter
