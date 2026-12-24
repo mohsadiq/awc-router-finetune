@@ -3,13 +3,14 @@
 Kept apart from finetune.py, so it can be tested without PyTorch.
 """
 
+import random
 from collections import defaultdict
 from dataclasses import dataclass
 from itertools import product
 from statistics import mean
 
 from awc_router_finetune.agent_code import RouteSignals, apply_policy_rules, decide_route
-from awc_router_finetune.dataset import SIGNALS
+from awc_router_finetune.dataset import ROUTES, SIGNALS
 
 SEEDS = (1, 2, 3)
 CUTOFFS = tuple(n / 20 for n in range(4, 17))
@@ -81,3 +82,13 @@ def middle_run(rows: list[dict], runs: list[dict], cutoff: float) -> dict:
         runs, key=lambda r: (count_correct(rows, r["scores"], cutoff), r["settings"]["seed"])
     )
     return ranked[len(ranked) // 2]
+
+
+def balanced_part(rows: list[dict], per_route: int, seed: int) -> list[dict]:
+    """A random part with every route equally common. A larger part contains the smaller ones."""
+    rng = random.Random(seed)
+    part = []
+    for route in ROUTES:
+        group = [row for row in rows if row["route"] == route]
+        part += rng.sample(group, len(group))[:per_route]
+    return part
