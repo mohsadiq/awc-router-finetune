@@ -51,9 +51,23 @@ The rule was fixed before any router saw a test question. A new router replaces 
 | B. Embeddings + logistic regression | **no** (23 behind) | **no** (4 against 1) | yes (-4 actions, 24% faster) | **no** |
 | D. Fine-tuned 0.6B | **no** (4 behind) | **no** (2 against 1) | yes (+4 actions, 24% faster) | **no** |
 
-**So the agent should keep its 14B prompt and add the quote rule**, [quote_rule.py](src/awc_router_finetune/quote_rule.py). It hasn't been added yet. A+ only just passed: it needed 3 more action requests than A and got exactly 3.
+**So the agent keeps its 14B prompt and adds the quote rule**, [quote_rule.py](src/awc_router_finetune/quote_rule.py). A+ only just passed: it needed 3 more action requests than A and got exactly 3.
 
-*Faster* is the agent's median answer time, estimated from [step 1's timings](results/baseline/report.md). Routing takes about 2.1 s of a 7.3 s median answer, and D would bring that down to about 5.6 s.
+### In the agent
+
+The rule is now [part of the agent](https://github.com/mohsadiq/awc-langgraph-agent/blob/main/docs/adr/0008-quote-rule.md). On the agent's own eval sets, which check the whole answer and not only the route:
+
+| Eval set | Before | With the rule |
+|---|---|---|
+| Golden | 41/45 | 42/45 |
+| Held-out 1 | 35/39 | 37/39 |
+| Held-out 2 | 40/45 | 40/45 |
+
+It fixed all three quote requests that used to fail, each with the right volume discount. The other 126 answers stayed the same, word for word. These questions were already known, so this shows that nothing broke, not that the agent is better on new questions.
+
+### Speed
+
+*Faster* in the table is the agent's median answer time, estimated from [step 1's timings](results/baseline/report.md). Routing takes about 2.1 s of a 7.3 s median answer, and D would bring that down to about 5.6 s.
 
 ### When the small model would be worth it
 
@@ -70,7 +84,7 @@ A new attempt needs a new test set, because this one has been used.
 - **Blindness wasn't perfect.** The assistant that wrote the evaluation and training code had seen 8 of the test questions. Others wrote the training questions and the quote rule. The label review removed 18 training questions for being too close to the test set.
 - **The rule has gaps.** It misses requests such as "Work out our bulk discount on 40 patch kits", and can fire on questions about quotes, such as "Where can I get a quote?".
 - **The labelling guide has gaps too.** It doesn't settle how directly a customer must ask for a person, order problems reported without a request, or "which product should I use?".
-- **Answer times are estimates.** The agent hasn't been run with any of the new routers.
+- **Answer times with B and D are estimates.** The whole agent has only been run with A and A+.
 
 ## How it works
 
