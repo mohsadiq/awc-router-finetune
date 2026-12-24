@@ -1,10 +1,11 @@
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
 from awc_router_finetune import tuning
-from awc_router_finetune.dataset import SIGNALS, fingerprint, load, signals_for
+from awc_router_finetune.dataset import ROUTES, SIGNALS, fingerprint, load, signals_for
 
 ROOT = Path(__file__).parents[1]
 
@@ -77,3 +78,10 @@ def test_the_saved_router_d_follows_from_the_saved_runs():
     for result in load(ROOT / "results" / "validation" / "d.jsonl"):
         expected = tuning.to_signals(middle["scores"][result["id"]], choice["cutoff"])
         assert result["signals_without_rules"] == expected.model_dump(), result["id"]
+
+
+def test_a_larger_part_of_the_training_data_contains_the_smaller_one():
+    rows = [row(f"{route}-{n}", "?", route) for route in ROUTES for n in range(20)]
+    small, large = tuning.balanced_part(rows, 5, seed=1), tuning.balanced_part(rows, 10, seed=1)
+    assert Counter(r["route"] for r in small) == dict.fromkeys(ROUTES, 5)
+    assert {r["id"] for r in small} < {r["id"] for r in large}
