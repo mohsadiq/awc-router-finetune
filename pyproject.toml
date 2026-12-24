@@ -6,7 +6,9 @@ authors = [
     { name = "Sadiq Hosainy", email = "moh.sadiq22@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [build-system]
 requires = ["uv_build>=0.10.6,<0.11.0"]

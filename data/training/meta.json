@@ -1,0 +1,127 @@
+{
+  "generate": {
+    "date": "2026-12-24T01:00:29+00:00",
+    "seed": 20261224,
+    "model": {
+      "name": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "quantization": "Q4_K_M"
+    },
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0.9,
+      "top_p": 0.95,
+      "top_k": 40,
+      "num_ctx": 2048,
+      "num_predict": 200,
+      "think": false
+    },
+    "system_prompt": "You write messages that customers type into the chat box of Adventure Works Cycles (AWC), an online bike shop. You are always the customer, never the shop.\n\n- Write one message that says what the customer wants, and nothing else. Never add another question, request or topic.\n- Never answer the message, and never invent prices, dates, rules or order numbers.\n- Keep every product name, quantity and order number from the description.\n- If the customer wants something written or done, write their request for it. Never do it yourself.\n- Don't copy the wording of the description. Say it the way a real person would type it.\n- No greeting, thanks or sign-off, unless the style is friendly or formal.\n- Don't describe the customer's mood or style, just write that way.\n- Reply as JSON: {\"message\": \"...\"}",
+    "agent_commit": "fca87d543ea76f9ffe357a2bf0f1080085cfe86c",
+    "questions": 860
+  },
+  "calibrate": {
+    "embedding_model": {
+      "name": "nomic-embed-text",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "quantization": "F16"
+    },
+    "prefix": "search_query: ",
+    "similarity": {
+      "same question, new wording": {
+        "pairs": 150,
+        "p5": 0.7307,
+        "p10": 0.7776,
+        "p25": 0.8633,
+        "p50": 0.921,
+        "p75": 0.9672,
+        "p90": 0.9904,
+        "p95": 0.9962,
+        "p99": 1.0
+      },
+      "same template, other details": {
+        "pairs": 1707,
+        "p5": 0.4539,
+        "p10": 0.4859,
+        "p25": 0.5549,
+        "p50": 0.6348,
+        "p75": 0.7136,
+        "p90": 0.792,
+        "p95": 0.833,
+        "p99": 0.8977
+      },
+      "near miss, other route": {
+        "pairs": 640,
+        "p5": 0.4584,
+        "p10": 0.4934,
+        "p25": 0.5541,
+        "p50": 0.6074,
+        "p75": 0.6722,
+        "p90": 0.7531,
+        "p95": 0.814,
+        "p99": 0.9014
+      },
+      "same route, other group": {
+        "pairs": 2000,
+        "p5": 0.3867,
+        "p10": 0.4108,
+        "p25": 0.4487,
+        "p50": 0.4922,
+        "p75": 0.5498,
+        "p90": 0.6069,
+        "p95": 0.6424,
+        "p99": 0.7253
+      }
+    }
+  },
+  "check": {
+    "thresholds": {
+      "overlap": 0.82,
+      "duplicate": 0.88
+    },
+    "test_set_sha256": "eebbfc8b337fa5b158c6155550d7c39613cbf2c7d386ec458ab297e517efa64c",
+    "candidates_fingerprint": "5fa766cee1407e05fcc4ded403839eeb2f42a922056fc5f9df8e6769b304756f",
+    "generated": 860,
+    "removed": {
+      "test: too similar": 27,
+      "wish missing": 5,
+      "agent: too similar": 44,
+      "duplicate: too similar": 25,
+      "made-up number": 4,
+      "order number missing": 1,
+      "spare": 79
+    },
+    "candidates": 675,
+    "candidates_per_route": {
+      "sql": 135,
+      "action": 135,
+      "docs": 135,
+      "hybrid": 135,
+      "out_of_scope": 135
+    },
+    "suggestions": 12,
+    "changed_by_policy_rules": [
+      "cheapest-or-threshold-hybrid-4",
+      "order-total-or-order-rule-hybrid-3",
+      "order-total-or-order-rule-hybrid-4",
+      "order-total-or-order-rule-hybrid-5",
+      "order-in-window-hybrid-5",
+      "points-earned-hybrid-1",
+      "points-earned-hybrid-2",
+      "points-earned-hybrid-3",
+      "points-earned-hybrid-4",
+      "points-earned-hybrid-5",
+      "points-earned-hybrid-6",
+      "points-earned-hybrid-7",
+      "colours-and-returns-hybrid-5",
+      "ordered-item-rule-hybrid-1",
+      "ordered-item-rule-hybrid-2",
+      "purchase-and-refund-amount-hybrid-1",
+      "purchase-and-refund-amount-hybrid-2",
+      "purchase-and-refund-amount-hybrid-3",
+      "purchase-and-refund-amount-hybrid-4",
+      "purchase-and-refund-amount-hybrid-5",
+      "clearance-discount-hybrid-5"
+    ]
+  }
+}

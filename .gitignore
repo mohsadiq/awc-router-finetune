@@ -1,6 +1,10 @@
 # Local planning notes
 docs/plan.md
 
+# Raw model output, rebuilt by scripts/training_data.py generate
+data/training/generated.jsonl
+data/training/rewordings.jsonl
+
 # Python
 __pycache__/
 *.py[cod]
