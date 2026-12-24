@@ -1,0 +1,134 @@
+{
+  "routers": {
+    "b": {
+      "date": "2026-12-24T11:46:07+00:00",
+      "computer": "Darwin arm64",
+      "ollama": "0.40.22",
+      "models": [
+        {
+          "name": "nomic-embed-text",
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "quantization": "F16"
+        }
+      ],
+      "size": "0.3 GB",
+      "questions_fingerprint": "d767f4b8ac49a2a595735e2535a133caf3ea044bcdaf9379c8af0f2b198dce47",
+      "cross_validation": {
+        "chosen": {
+          "prefix": "classification: ",
+          "C": 10.0,
+          "accuracy": 0.68,
+          "log_loss": 0.27025013842122775
+        },
+        "tried": [
+          {
+            "prefix": "search_query: ",
+            "C": 0.1,
+            "accuracy": 0.232,
+            "log_loss": 0.5342228656630907
+          },
+          {
+            "prefix": "search_query: ",
+            "C": 1.0,
+            "accuracy": 0.49,
+            "log_loss": 0.3836791712999104
+          },
+          {
+            "prefix": "search_query: ",
+            "C": 10.0,
+            "accuracy": 0.662,
+            "log_loss": 0.2770167039144194
+          },
+          {
+            "prefix": "search_query: ",
+            "C": 100.0,
+            "accuracy": 0.652,
+            "log_loss": 0.29380615524771453
+          },
+          {
+            "prefix": "search_query: ",
+            "C": 1000.0,
+            "accuracy": 0.65,
+            "log_loss": 0.4277284333999753
+          },
+          {
+            "prefix": "classification: ",
+            "C": 0.1,
+            "accuracy": 0.22,
+            "log_loss": 0.533398554892163
+          },
+          {
+            "prefix": "classification: ",
+            "C": 1.0,
+            "accuracy": 0.506,
+            "log_loss": 0.37838613010455924
+          },
+          {
+            "prefix": "classification: ",
+            "C": 10.0,
+            "accuracy": 0.68,
+            "log_loss": 0.27025013842122775
+          },
+          {
+            "prefix": "classification: ",
+            "C": 100.0,
+            "accuracy": 0.66,
+            "log_loss": 0.29044594316373934
+          },
+          {
+            "prefix": "classification: ",
+            "C": 1000.0,
+            "accuracy": 0.658,
+            "log_loss": 0.42850554162030713
+          }
+        ]
+      }
+    },
+    "a": {
+      "date": "2026-12-24T11:54:37+00:00",
+      "computer": "Darwin arm64",
+      "ollama": "0.40.22",
+      "models": [
+        {
+          "name": "qwen2.5:14b",
+          "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+          "quantization": "Q4_K_M"
+        }
+      ],
+      "size": "9.0 GB",
+      "questions_fingerprint": "d767f4b8ac49a2a595735e2535a133caf3ea044bcdaf9379c8af0f2b198dce47"
+    },
+    "c": {
+      "date": "2026-12-24T11:55:11+00:00",
+      "computer": "Darwin arm64",
+      "ollama": "0.40.22",
+      "models": [
+        {
+          "name": "qwen3:0.6b-fp16",
+          "digest": "626c9556a80fcb9c30ebd28292edf465ccda990282c5fb1e680d106d23bacc1c",
+          "quantization": "F16"
+        }
+      ],
+      "size": "1.5 GB",
+      "questions_fingerprint": "d767f4b8ac49a2a595735e2535a133caf3ea044bcdaf9379c8af0f2b198dce47"
+    },
+    "a_plus": {
+      "date": "2026-12-24T12:03:35+00:00",
+      "computer": "Darwin arm64",
+      "ollama": "0.40.22",
+      "models": [
+        {
+          "name": "qwen2.5:14b",
+          "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+          "quantization": "Q4_K_M"
+        }
+      ],
+      "size": "9.0 GB",
+      "questions_fingerprint": "d767f4b8ac49a2a595735e2535a133caf3ea044bcdaf9379c8af0f2b198dce47"
+    }
+  },
+  "parity_with_agent": {
+    "questions": 124,
+    "same": 124
+  }
+}
