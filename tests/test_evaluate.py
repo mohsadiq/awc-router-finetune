@@ -5,6 +5,7 @@ import pytest
 
 from awc_router_finetune import evaluate, routers
 from awc_router_finetune.agent_code import RouteSignals
+from awc_router_finetune.checks import hash_test_set
 from awc_router_finetune.dataset import SIGNALS, fingerprint, load, signals_for
 from awc_router_finetune.quote_rule import apply_quote_rule
 
@@ -103,3 +104,15 @@ def test_saved_results_are_for_the_current_validation_set():
         assert details["questions_fingerprint"] == fingerprint(rows), key
         saved = {r["id"]: r["expected"] for r in load(RESULTS / f"{key}.jsonl")}
         assert saved == {r["id"]: r["route"] for r in rows}, key
+
+
+def test_final_results_cover_the_current_test_set():
+    """Compares IDs and routes only, so a failure can't print a test question."""
+    folder = ROOT / "results" / "test"
+    labels = {row["id"]: row["route"] for row in load(ROOT / "data" / "test.jsonl")}
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    assert meta["test_set_sha256"] == hash_test_set()
+    assert len({details["commit"] for details in meta["routers"].values()}) == 1
+    for key in meta["routers"]:
+        saved = {r["id"]: r["expected"] for r in load(folder / "test" / f"{key}.jsonl")}
+        assert saved == labels, key

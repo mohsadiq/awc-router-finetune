@@ -125,7 +125,7 @@ def run_report() -> None:
         "These 90 questions are for making choices, not for the final result. They were written by "
         "`qwen3:8b`, and an AI assistant reviewed the labels, not a person. The A+ rule was "
         "written from this set, and D's settings were chosen on it, so their scores here are too "
-        "good. No router has been run on the test set.",
+        "good. The test set wasn't used here.",
         "",
         f"Router A gives the same signals as the agent did in step 1 on {parity['same']} of "
         f"{parity['questions']} questions.",

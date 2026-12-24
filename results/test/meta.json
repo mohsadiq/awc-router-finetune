@@ -1,0 +1,47 @@
+{
+  "routers": {
+    "a": {
+      "date": "2026-12-24T13:31:02+00:00",
+      "commit": "6673ff1ce40a1d9967138497a36d215aebd97b4c",
+      "computer": "Darwin arm64",
+      "size": "9.0 GB"
+    },
+    "a_plus": {
+      "date": "2026-12-24T13:39:28+00:00",
+      "commit": "6673ff1ce40a1d9967138497a36d215aebd97b4c",
+      "computer": "Darwin arm64",
+      "size": "9.0 GB"
+    },
+    "b": {
+      "date": "2026-12-24T13:39:44+00:00",
+      "commit": "6673ff1ce40a1d9967138497a36d215aebd97b4c",
+      "computer": "Darwin arm64",
+      "size": "0.3 GB"
+    },
+    "c": {
+      "date": "2026-12-24T13:41:05+00:00",
+      "commit": "6673ff1ce40a1d9967138497a36d215aebd97b4c",
+      "computer": "Darwin arm64",
+      "size": "1.5 GB"
+    },
+    "d": {
+      "date": "2026-12-24T13:41:14+00:00",
+      "commit": "6673ff1ce40a1d9967138497a36d215aebd97b4c",
+      "computer": "Darwin arm64",
+      "size": "1.6 GB"
+    },
+    "d_other_1": {
+      "date": "2026-12-24T13:41:20+00:00",
+      "commit": "6673ff1ce40a1d9967138497a36d215aebd97b4c",
+      "computer": "Darwin arm64",
+      "size": "1.6 GB"
+    },
+    "d_other_2": {
+      "date": "2026-12-24T13:41:26+00:00",
+      "commit": "6673ff1ce40a1d9967138497a36d215aebd97b4c",
+      "computer": "Darwin arm64",
+      "size": "1.6 GB"
+    }
+  },
+  "test_set_sha256": "eebbfc8b337fa5b158c6155550d7c39613cbf2c7d386ec458ab297e517efa64c"
+}

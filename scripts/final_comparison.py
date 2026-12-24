@@ -138,12 +138,15 @@ def decision_section(decision: dict, answer_times: dict[str, float]) -> list[str
     def yes(value: bool) -> str:
         return "yes" if value else "**no**"
 
+    def against_a(behind: int) -> str:
+        return f"{behind} behind" if behind > 0 else f"{-behind} ahead" if behind else "level"
+
     body = []
     for key, c in decision["checks"].items():
         body.append(
             [
                 evaluate.NAMES[key],
-                f"{yes(c['accurate_enough'])} ({c['behind_a']:+d} behind A)",
+                f"{yes(c['accurate_enough'])} ({against_a(c['behind_a'])})",
                 f"{yes(c['policy_safe'])} ({c['policy_to_database']} against "
                 f"{c['policy_to_database_a']})",
                 f"{yes(c['worth_it'])} ({c['extra_actions']:+d} actions, "
