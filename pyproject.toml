@@ -2,6 +2,9 @@
 name = "awc-router-finetune"
 version = "0.1.0"
 description = "Compares a fine-tuned small model with a 14B prompt for routing questions in awc-langgraph-agent"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Sadiq Hosainy", email = "moh.sadiq22@gmail.com" }
 ]
