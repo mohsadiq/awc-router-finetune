@@ -1,4 +1,4 @@
-"""The spreadsheet a person checks every label in, and what happens to their decisions."""
+"""The spreadsheet every label is reviewed in, and what happens to the decisions."""
 
 import csv
 import io

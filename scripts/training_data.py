@@ -3,10 +3,11 @@
     uv run python scripts/training_data.py generate
     uv run python scripts/training_data.py calibrate
     uv run python scripts/training_data.py check
-    # Review data/training/review.csv by hand, then:
+    # Review every row of data/training/review.csv, then:
     uv run python scripts/training_data.py apply-review
 
-To review, put one letter in the `decision` column of every row:
+An AI assistant did the review in this repo, not a person. To review, put one letter in the
+`decision` column of every row:
 
     k  keep it as it is
     f  fixed: correct the `route` or `question` in place (the signals follow the route)
@@ -191,6 +192,7 @@ def run_apply_review() -> None:
     save(DATA / "train.jsonl", [{k: row[k] for k in FINAL_FIELDS} for row in train])
     save(DATA / "validation.jsonl", [{k: row[k] for k in FINAL_FIELDS} for row in validation])
     summary |= {
+        "reviewer": "AI assistant, not a person",
         "seed": SEED,
         "train": len(train),
         "validation": len(validation),
